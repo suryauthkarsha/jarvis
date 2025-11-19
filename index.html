@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JARVIS - Gesture Recognition System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="scan-lines"></div>
+    <div class="grid-overlay"></div>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">
+                <span class="glitch" data-text="JARVIS">JARVIS</span>
+                <span class="subtitle">Gesture Recognition System</span>
+            </h1>
+            <div class="status-indicator">
+                <div class="pulse-dot"></div>
+                <span class="status-text" id="status-text">STANDBY</span>
+            </div>
+        </div>
+        <div class="video-container">
+            <div class="video-frame">
+                <video id="video" autoplay playsinline></video>
+                <canvas id="canvas"></canvas>
+                <div id="emoji-overlays-container"></div>
+                <div class="frame-corner top-left"></div>
+                <div class="frame-corner top-right"></div>
+                <div class="frame-corner bottom-left"></div>
+                <div class="frame-corner bottom-right"></div>
+            </div>
+        </div>
+        <div class="emoji-display">
+            <div class="hud-panel">
+                <div class="hud-header">
+                    <span class="hud-label">GESTURE DETECTED</span>
+                    <div class="hud-line"></div>
+                </div>
+                <div class="emoji-box">
+                    <div class="emoji" id="detected-emoji">👋</div>
+                    <p class="gesture-name" id="gesture-name">AWAITING INPUT</p>
+                </div>
+            </div>
+        </div>
+        <div class="controls">
+            <button id="start-btn" class="btn btn-primary">
+                <span class="btn-icon">▶</span>
+                <span>ACTIVATE SYSTEM</span>
+            </button>
+            <button id="stop-btn" class="btn btn-secondary" disabled>
+                <span class="btn-icon">⏸</span>
+                <span>DEACTIVATE</span>
+            </button>
+        </div>
+        <div class="info">
+            <div class="info-panel">
+                <div class="info-header">
+                    <span class="info-label">SYSTEM STATUS</span>
+                    <div class="info-line"></div>
+                </div>
+                <p class="info-text">Hand tracking active. Dual-hand support enabled.</p>
+                <p class="feature-hint">Gesture recognition operational. Spread fingers to resize overlay.</p>
+                <p class="voice-hint">Voice control online: say "increase size" or "reduce size".</p>
+                <div class="gesture-list">
+                    <div class="gesture-item">
+                        <span class="gesture-emoji">✋</span>
+                        <span class="gesture-label">OPEN HAND</span>
+                    </div>
+                    <div class="gesture-item">
+                        <span class="gesture-emoji">👍</span>
+                        <span class="gesture-label">THUMBS UP</span>
+                    </div>
+                    <div class="gesture-item">
+                        <span class="gesture-emoji">✌️</span>
+                        <span class="gesture-label">PEACE SIGN</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
